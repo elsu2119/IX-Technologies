@@ -1,69 +1,388 @@
-import Image from "next/image";
+import Link from "next/link";
+import ServiceCard from "@/components/ServiceCard";
+import SkillSection from "@/components/SkillSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
+
+const SOFTWARE_SERVICES = [
+  {
+    number: "01.",
+    title: "MOBILE APP",
+    description:
+      "Innovative mobile solutions for iOS and Android, focusing on seamless performance and user engagement.",
+  },
+  {
+    number: "02.",
+    title: "WEB APPLICATION",
+    description:
+      "High-end web systems built with scalability and speed in mind, using the latest technologies.",
+  },
+  {
+    number: "03.",
+    title: "E-COMMERCE",
+    description:
+      "Complete shopping experiences that turn visitors into loyal customers with secure and smooth interfaces.",
+  },
+  {
+    number: "04.",
+    title: "ERP",
+    description:
+      "Robust Enterprise Resource Planning solutions to streamline your business processes and data management.",
+  },
+];
+
+const GRAPHICS_SERVICES = [
+  {
+    number: "05.",
+    title: "UI / UX DESIGN",
+    description:
+      "User-centric designs that are not only visually stunning but also intuitively functional.",
+  },
+  {
+    number: "06.",
+    title: "WEB DESIGN",
+    description:
+      "Captivating and responsive website layouts tailored to reflect your brand's unique identity.",
+  },
+];
+
+const MARKETING_SERVICES = [
+  {
+    number: "07.",
+    title: "GOOGLE ADS",
+    description:
+      "Strategic advertising campaigns designed to boost visibility and maximize your return on investment.",
+  },
+  {
+    number: "08.",
+    title: "BRANDING",
+    description:
+      "Developing cohesive and memorable brand identities that resonate with your target audience.",
+  },
+  {
+    number: "09.",
+    title: "SOCIAL MEDIA",
+    description:
+      "Dynamic social media management to grow your community and strengthen your online presence.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="bg-agency-theme min-h-screen text-white">
+      {/* ================= NAVBAR ================= */}
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7 md:px-12">
+        {/* Custom Wireframe IX Logo */}
+        <Link href="/" className="flex items-center gap-2" aria-label="IX Home">
+          <svg
+            width="42"
+            height="28"
+            viewBox="0 0 60 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="text-[#dc3535]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <rect
+              x="2"
+              y="4"
+              width="8"
+              height="32"
+              stroke="currentColor"
+              strokeWidth="1.5"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <line
+              x1="2"
+              y1="4"
+              x2="10"
+              y2="36"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+            <line
+              x1="10"
+              y1="4"
+              x2="2"
+              y2="36"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+            <path
+              d="M18 4H27L38 20L49 4H58L43 20L58 36H49L38 20L27 36H18L33 20L18 4Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          </svg>
+        </Link>
+
+        {/* Center Navigation */}
+        <nav className="hidden items-center gap-10 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-300 md:flex">
+          <Link href="#home" className="transition hover:text-white">
+            Home
+          </Link>
+          <Link href="#services" className="transition hover:text-white">
+            Service
+          </Link>
+          <Link href="#projects" className="transition hover:text-white">
+            Projects
+          </Link>
+          <Link href="#contact" className="transition hover:text-white">
+            Contact Us
+          </Link>
+        </nav>
+
+        {/* Make Order CTA */}
+        <Link
+  href="/order"
+  className="btn-red-glow rounded px-6 py-3 font-[family-name:var(--font-montserrat)] text-[11px] font-bold uppercase tracking-[0.18em] text-white"
+>
+  Make Order
+</Link>
+      </header>
+
+      {/* ================= HERO SECTION ================= */}
+      <main>
+        <section
+          id="home"
+          className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-14 pb-24 text-center md:pt-20"
+        >
+          <span className="mb-5 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.35em] text-[#dc3535]">
+            Passionate
+          </span>
+
+          <h1 className="font-[family-name:var(--font-montserrat)] text-4xl font-black uppercase leading-[1.06] tracking-tight sm:text-6xl md:text-[76px]">
+            <span className="block text-white">We Code Your</span>
+            <span className="block text-white">Dreams To</span>
+            <span className="block bg-gradient-to-b from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+              Shape Your
+            </span>
+            <span className="block bg-gradient-to-b from-zinc-300 to-zinc-600 bg-clip-text text-transparent">
+              Future
+            </span>
+          </h1>
+
+          {/* Hero Buttons */}
+          <div className="mt-12 flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
+            <Link
+              href="#contact"
+              className="btn-red-glow flex h-14 w-52 items-center justify-center rounded font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.18em] text-white"
+            >
+              Get Creative
+            </Link>
+
+            <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+              OR
+            </span>
+
+            <Link
+              href="#services"
+              className="flex h-14 w-52 items-center justify-center rounded border border-white/15 bg-white/[0.03] font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:border-white/35 hover:bg-white/[0.07]"
+            >
+              Explore Now
+            </Link>
+          </div>
+
+          {/* Let's Start + Social Links */}
+          <div className="mt-20 flex flex-col items-center">
+            <span className="mb-5 text-[10px] font-semibold uppercase tracking-[0.35em] text-zinc-500">
+              Let&apos;s Start
+            </span>
+            <div className="flex flex-wrap justify-center gap-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-[#dc3535]"
+              >
+                Facebook
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-[#dc3535]"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://telegram.org"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-[#dc3535]"
+              >
+                Telegram
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-[#dc3535]"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= AREA OF EXPERTISE ================= */}
+        <section
+          id="services"
+          className="mx-auto max-w-6xl px-6 py-20 md:px-10"
+        >
+          {/* Section Header */}
+          <div className="mb-16">
+            <span className="mb-2 block font-[family-name:var(--font-montserrat)] text-[11px] font-bold uppercase tracking-[0.3em] text-[#dc3535]">
+              Exploration
+            </span>
+            <h2 className="font-[family-name:var(--font-montserrat)] text-3xl font-black uppercase tracking-wide sm:text-5xl">
+              AREA OF <span className="text-[#dc3535]">EXPERTISE</span>
+            </h2>
+          </div>
+
+          {/* Category 1: SOFTWARE */}
+          <div className="mb-20">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-2xl font-black uppercase tracking-[0.14em] text-white sm:text-3xl">
+              SOFTWARE
+            </h3>
+            <div className="mt-3 mb-10 h-[3px] w-11 bg-[#dc3535]" />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {SOFTWARE_SERVICES.map((service) => (
+                <ServiceCard key={service.number} {...service} />
+              ))}
+            </div>
+          </div>
+
+          {/* Category 2: GRAPHICS */}
+          <div className="mb-20">
+            <h3 className="font-[family-name:var(--font-montserrat)] text-2xl font-black uppercase tracking-[0.14em] text-white sm:text-3xl">
+              GRAPHICS
+            </h3>
+            <div className="mt-3 mb-10 h-[3px] w-11 bg-[#dc3535]" />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {GRAPHICS_SERVICES.map((service) => (
+                <ServiceCard key={service.number} {...service} />
+              ))}
+            </div>
+          </div>
+
+          {/* Category 3: MARKETING */}
+          <div>
+            <h3 className="font-[family-name:var(--font-montserrat)] text-2xl font-black uppercase tracking-[0.14em] text-white sm:text-3xl">
+              MARKETING
+            </h3>
+            <div className="mt-3 mb-10 h-[3px] w-11 bg-[#dc3535]" />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {MARKETING_SERVICES.map((service) => (
+                <ServiceCard key={service.number} {...service} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PROJECTS & CREATIVE ENERGY SECTION ================= */}
+        <section
+          id="projects"
+          className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-20 pb-32 text-center"
+        >
+          {/* Projects / Don't Limit Overlapping Banner */}
+          
+
+          {/* Overlapping Display Headline */}
+          <div className="relative flex items-center justify-center">
+            <h2
+              aria-hidden="true"
+              className="select-none font-[family-name:var(--font-montserrat)] text-[56px] font-black uppercase leading-none tracking-tight text-white sm:text-[96px] md:text-[132px]"
+            >
+              CREATIVE
+            </h2>
+
+            {/* Foreground Overlay Badge */}
+            <div className="absolute flex items-center gap-2 font-[family-name:var(--font-montserrat)] text-lg font-extrabold uppercase tracking-[0.14em] sm:text-2xl md:text-3xl">
+              <span className="text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                PASSIONATE
+              </span>
+              <span className="bg-[#dc3535]/90 px-2.5 py-0.5 text-white shadow-lg">
+                ENERGY
+              </span>
+            </div>
+          </div>
+
+          {/* Description Copy */}
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">
+            IX Technologies is a creative powerhouse dedicated to transforming
+            your digital vision into reality. We specialize in bespoke software
+            solutions, cutting-edge designs, and strategic marketing that drives
+            success and growth for your business worldwide.
+          </p>
+
+          {/* Pill CTA Button */}
+          <div id="contact" className="mt-16 flex justify-center">
+            <Link
+              href="#home"
+              className="btn-red-glow inline-flex items-center gap-2 rounded-full px-9 py-4 font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-[0.2em] text-white"
+            >
+              Discover Now <span className="text-sm leading-none">+</span>
+            </Link>
+          </div>
+
+          {/* Decorative Bottom-Right Crimson Pixel Grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 bottom-6 hidden grid-cols-6 gap-0 opacity-75 sm:grid"
           >
-            Documentation
-          </a>
-        </div>
+            {/* Row 1 */}
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            {/* Row 2 */}
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#b91c1c]" />
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+            <div className="h-7 w-7" />
+            {/* Row 3 */}
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            {/* Row 4 */}
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+            <div className="h-7 w-7" />
+            <div className="h-7 w-7 bg-[#991b1b]" />
+            <div className="h-7 w-7 bg-[#7f1d1d]" />
+          </div>
+          <div className="mb-20 flex items-center justify-center">
+            <div className="relative flex items-center justify-center">
+              <h2 className="select-none font-[family-name:var(--font-montserrat)] text-5xl font-black uppercase leading-none tracking-tight text-white sm:text-7xl md:text-[108px]">
+                PROJECTS
+              </h2>
+
+              <div className="pointer-events-none absolute inset-x-0 flex items-center justify-center">
+                <span className="relative whitespace-nowrap font-[family-name:var(--font-montserrat)] text-base font-black uppercase tracking-[0.14em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] sm:text-2xl md:text-3xl">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 left-[48%] -z-10 h-[72%] w-[62%] -translate-y-1/2 bg-gradient-to-r from-[#dc2626] via-[#991b1b]/80 to-transparent"
+                  />
+                  DON&apos;T LIMIT
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+      <SkillSection />
+      <ContactSection/>
+      <Footer />
     </div>
   );
 }
